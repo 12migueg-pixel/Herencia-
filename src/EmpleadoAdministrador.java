@@ -2,15 +2,8 @@ public class EmpleadoAdministrador extends Empleado {
 
     private double bonificacion;
 
-    public EmpleadoAdministrador() {
-    }
-
-    public EmpleadoAdministrador(double bonificacion) {
-        this.bonificacion = bonificacion;
-    }
-
-    public EmpleadoAdministrador(String nombre, int edad, double salarioBase, double bonificacion) {
-        super(nombre, edad, salarioBase);
+    public EmpleadoAdministrador(String id, String nombre, int edad, double salarioBase, double bonificacion) {
+        super(id, nombre, edad, salarioBase);
         this.bonificacion = bonificacion;
     }
 
@@ -24,20 +17,24 @@ public class EmpleadoAdministrador extends Empleado {
 
     @Override
     public String toString() {
-        return super.toString()+ "EmpleadoAdministrador{" +
+        return "EmpleadoAdministrador{" +
                 "bonificacion=" + bonificacion +
+                ", identificacion='" + identificacion + '\'' +
+                ", nombre='" + nombre + '\'' +
+                ", edad=" + edad +
+                ", salarioBase=" + salarioBase +
                 '}';
     }
 
-
-    public void mostrarInfo(){
-
-        System.out.println("nombre" + nombre);
-        System.out.println("edad" + edad);
-        System.out.println("salarioBase" + salarioBase);
-        System.out.println("bonificacion" + bonificacion);
-
-
+    @Override
+    public double calcularSalario() {
+        return salarioBase + bonificacion;
     }
 
+    @Override
+    public void mostrarInfo() {
+        super.mostrarInfo();
+        System.out.println("Bonificación: " + bonificacion);
+        System.out.println("Salario final: " + calcularSalario());
+    }
 }

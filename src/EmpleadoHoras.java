@@ -1,57 +1,52 @@
-public class EmpleadoHoras  extends  Empleado{
+public class EmpleadoHoras extends Empleado {
 
+    private int horasTrabajadas;
+    private double valorHora;
 
-        private double valorHora ;
-        private int horasTrabajadas;
+    public EmpleadoHoras(String id, String nombre, int edad, double salarioBase, int horasTrabajadas, double valorHora) {
+        super(id, nombre, edad, salarioBase);
+        this.horasTrabajadas = horasTrabajadas;
+        this.valorHora = valorHora;
+    }
 
-        public EmpleadoHoras() {
-        }
+    public int getHorasTrabajadas() {
+        return horasTrabajadas;
+    }
 
-        public EmpleadoHoras(double valorHora, int horasTrabajadas) {
-            this.valorHora = valorHora;
-            this.horasTrabajadas = horasTrabajadas;
-        }
+    public void setHorasTrabajadas(int horasTrabajadas) {
+        this.horasTrabajadas = horasTrabajadas;
+    }
 
-        public EmpleadoHoras(String nombre, int edad, double salarioBase, double valorHora, int horasTrabajadas) {
-            super(nombre, edad, salarioBase);
-            this.valorHora = valorHora;
-            this.horasTrabajadas = horasTrabajadas;
-        }
+    public double getValorHora() {
+        return valorHora;
+    }
 
-        public double getValorHora() {
-            return valorHora;
-        }
+    public void setValorHora(double valorHora) {
+        this.valorHora = valorHora;
+    }
 
-        public void setValorHora(double valorHora) {
-            this.valorHora = valorHora;
-        }
+    @Override
+    public String toString() {
+        return "EmpleadoHoras{" +
+                "horasTrabajadas=" + horasTrabajadas +
+                ", valorHora=" + valorHora +
+                ", identificacion='" + identificacion + '\'' +
+                ", nombre='" + nombre + '\'' +
+                ", edad=" + edad +
+                ", salarioBase=" + salarioBase +
+                '}';
+    }
 
-        public int getHorasTrabajadas() {
-            return horasTrabajadas;
-        }
+    @Override
+    public double calcularSalario() {
+        return salarioBase + (horasTrabajadas * valorHora);
+    }
 
-        public void setHorasTrabajadas(int horasTrabajadas) {
-            this.horasTrabajadas = horasTrabajadas;
-        }
-
-        @Override
-        public String toString() {
-            return super.toString()+ "EmpleadoHoras{" +
-                    "valorHora=" + valorHora +
-                    ", horasTrabajadas=" + horasTrabajadas +
-                    '}';
-        }
-        public void mostrarInfo(){
-
-            System.out.println("nombre" + nombre);
-            System.out.println("edad" + edad);
-            System.out.println("salarioBase" + salarioBase);
-            System.out.println("horasTrabajadas" + horasTrabajadas);
-            System.out.println("valorHora" + valorHora);
-
-
-
-
-        }
-
+    @Override
+    public void mostrarInfo() {
+        super.mostrarInfo();
+        System.out.println("Horas trabajadas: " + horasTrabajadas);
+        System.out.println("Valor hora: " + valorHora);
+        System.out.println("Salario final: " + calcularSalario());
+    }
 }
